@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Text Classifier</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f7f7f7;
+            color: #222;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        form {
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            text-align: center;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            background-color: #007BFF;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .predictions {
+            max-width: 800px;
+            margin: 20px auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .prediction-card {
+            padding: 15px 20px;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 18px;
+            min-width: 120px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* Color coding for emotions */
+        .joy { background-color: #FFD700; color: #000; }      /* yellow */
+        .sadness { background-color: #1E90FF; }               /* blue */
+        .anger { background-color: #FF4500; }                 /* red-orange */
+        .fear { background-color: #8B008B; }                  /* dark purple */
+        .surprise { background-color: #FF69B4; }              /* pink */
+        .love { background-color: #FF1493; }                  /* deep pink */
+    </style>
+</head>
+<body>
+
+<h1>Text Classification</h1>
+
+<form method="POST" action="">
+    {% csrf_token %}
+    <textarea name="user_text" rows="5" placeholder="Enter text here...">{{ user_text }}</textarea><br>
+    <button type="submit">Predict</button>
+</form>
+
+{% if prediction_result %}
+    <h3 style="text-align:center;">Predictions:</h3>
+    <div class="predictions">
+        {% for p in prediction_result %}
+            <div class="prediction-card {{ p.emotion }}">
+                Number: {{ p.number }}<br>
+                Emotion: {{ p.emotion|capfirst }}
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+</body>
+</html>
